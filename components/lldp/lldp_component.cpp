@@ -391,11 +391,14 @@ size_t LLDPComponent::build_frame_(uint8_t *buf, size_t cap, uint16_t ttl) {
 
   if (this->management_address_ && ttl != 0) {
     uint32_t if_index = esp_netif_get_netif_impl_index(this->netif_);
+#if CONFIG_LWIP_IPV4
+    // network: enable_ipv4: false (ESPHome 2026.12+) compiles IPv4 out of esp_netif.
     esp_netif_ip_info_t ip4;
     if (esp_netif_get_ip_info(this->netif_, &ip4) == ESP_OK && ip4.ip.addr != 0) {
       // esp_ip4_addr_t is stored in network byte order.
       b.add_management_address(1, reinterpret_cast<const uint8_t *>(&ip4.ip.addr), 4, if_index);
     }
+#endif
 #if CONFIG_LWIP_IPV6
     esp_ip6_addr_t ip6[LWIP_IPV6_NUM_ADDRESSES];
     int n6 = esp_netif_get_all_ip6(this->netif_, ip6);
