@@ -34,7 +34,7 @@ The lwIP hook runs after any driver hook, so both work together.
 
 ```yaml
 external_components:
-  - source: github://davidcoulson/esphome-lldp@v0.2.1
+  - source: github://davidcoulson/esphome-lldp@v0.2.2
     components: [lldp]
 ```
 
